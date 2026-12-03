@@ -41,4 +41,8 @@ public class MessageController {
     public int length(@RequestParam("text") String text){
         return messageService.getLength(text);
     }
+    @GetMapping("/info")
+    public String Info(){
+        return messageService.getInfo();
+    }
 }
