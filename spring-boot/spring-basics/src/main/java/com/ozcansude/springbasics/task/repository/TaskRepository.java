@@ -21,7 +21,7 @@ public class TaskRepository {
         taskHashMap.put(task.getId(), task);
         return task;
     }
-    public boolean deleteTask(Long id){
+    public boolean deleteTaskById(Long id){
         return taskHashMap.remove(id) != null;
     }
     public Task findTaskById(Long id){
