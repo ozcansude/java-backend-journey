@@ -19,9 +19,16 @@ public class TaskService {
     public TaskService(TaskRepository taskRepository){
         this.taskRepository = taskRepository;
     }
+    private TaskResponseDTO toResponseDTO(Task task){
+        return new TaskResponseDTO(
+                task.getId(),
+                task.getTitle(),
+                task.getDescription(),
+                task.getStatus());
+    }
 
     public TaskResponseDTO addTask(TaskRequestDTO requestDTO){
-        Long id = idGenerator.getAndIncrement();
+        Long id = idGenerator.incrementAndGet();
         Task task = new Task(
                 id,
                 requestDTO.title(),
@@ -29,53 +36,38 @@ public class TaskService {
                 TaskStatus.TODO
         );
         Task savedTask = taskRepository.addTask(task);
-        return new TaskResponseDTO(
-                savedTask.getId(),
-                savedTask.getTitle(),
-                savedTask.getDescription(),
-                savedTask.getStatus());
+        return toResponseDTO(savedTask);
     }
     public TaskResponseDTO findById(Long id){
         Task task = taskRepository.findTaskById(id);
         if(task == null){
             throw new IllegalArgumentException("There is no task with id : "+id);
         }
-        return new TaskResponseDTO(
-                task.getId(),
-                task.getTitle(),
-                task.getDescription(),
-                task.getStatus());
+        return toResponseDTO(task);
     }
     public boolean deleteById(Long id){
-        Task task = taskRepository.findTaskById(id);
-        if(task == null){
+        boolean deleted = taskRepository.deleteTaskById(id);
+        if(!deleted){
             throw new IllegalArgumentException("There is no task with id : "+id);
         }
-        return taskRepository.deleteTaskById(id);
+        return true;
     }
 
     public List<TaskResponseDTO> findAll(){
         return taskRepository.findAll()
                 .stream()
-                .map( task -> new TaskResponseDTO(
-                        task.getId(),
-                        task.getTitle(),
-                        task.getDescription(),
-                        task.getStatus()
-                )).toList();
+                .map( task -> toResponseDTO(task))
+                .toList();
     }
 
     public TaskResponseDTO updateTask(Long id, TaskRequestDTO requestDTO){
-        if(taskRepository.findTaskById(id) == null){
+        Task existingTask = taskRepository.findTaskById(id);
+        if(existingTask == null){
             throw new IllegalArgumentException("There is no task with id : "+id);
         }
-        Task newTask = new Task(id, requestDTO.title(), requestDTO.description(), taskRepository.findTaskById(id).getStatus());
+        Task newTask = new Task(id, requestDTO.title(), requestDTO.description(),existingTask.getStatus());
         taskRepository.updateTask(id, newTask);
-        return new TaskResponseDTO(
-                newTask.getId(),
-                newTask.getTitle(),
-                newTask.getDescription(),
-                newTask.getStatus());
+        return toResponseDTO(newTask);
     }
     public TaskResponseDTO updateStatus(Long id, TaskStatus status){
         Task newTask = taskRepository.findTaskById(id);
@@ -87,11 +79,7 @@ public class TaskService {
         newTask.setStatus(status);
 
         taskRepository.updateTask(id, newTask);
-        return new TaskResponseDTO(
-                newTask.getId(),
-                newTask.getTitle(),
-                newTask.getDescription(),
-                newTask.getStatus());
+        return toResponseDTO(newTask);
     }
 
 }
