@@ -9,7 +9,7 @@ public record TaskResponseDTO (
         @NotBlank
         String title,
         @NotBlank
-        String descriptions,
+        String description,
         @NotBlank
         TaskStatus status){
 }
