@@ -1,5 +1,6 @@
 package com.ozcansude.springbasics.task.repository;
 
+import com.ozcansude.springbasics.task.exception.TaskNotFoundException;
 import com.ozcansude.springbasics.task.model.Task;
 import org.springframework.stereotype.Repository;
 
@@ -29,7 +30,7 @@ public class TaskRepository {
     }
     public Task updateTask(Long id, Task newTask){
         if(findTaskById(id) == null){
-            throw new IllegalArgumentException("There is no task with ID : "+ id);
+            throw new TaskNotFoundException("Task not found with ID: "+id );
         }
         newTask.setId(id);
         taskHashMap.put(id, newTask);

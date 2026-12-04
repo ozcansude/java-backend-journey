@@ -2,6 +2,7 @@ package com.ozcansude.springbasics.task.service;
 
 import com.ozcansude.springbasics.task.dto.TaskRequestDTO;
 import com.ozcansude.springbasics.task.dto.TaskResponseDTO;
+import com.ozcansude.springbasics.task.exception.TaskNotFoundException;
 import com.ozcansude.springbasics.task.model.Task;
 import com.ozcansude.springbasics.task.model.TaskStatus;
 import com.ozcansude.springbasics.task.repository.TaskRepository;
@@ -41,14 +42,14 @@ public class TaskService {
     public TaskResponseDTO findById(Long id){
         Task task = taskRepository.findTaskById(id);
         if(task == null){
-            throw new IllegalArgumentException("There is no task with id : "+id);
+            throw new TaskNotFoundException("Task not found with ID: "+id );
         }
         return toResponseDTO(task);
     }
     public boolean deleteById(Long id){
         boolean deleted = taskRepository.deleteTaskById(id);
         if(!deleted){
-            throw new IllegalArgumentException("There is no task with id : "+id);
+            throw new TaskNotFoundException("Task not found with ID: "+id );
         }
         return true;
     }
@@ -63,7 +64,7 @@ public class TaskService {
     public TaskResponseDTO updateTask(Long id, TaskRequestDTO requestDTO){
         Task existingTask = taskRepository.findTaskById(id);
         if(existingTask == null){
-            throw new IllegalArgumentException("There is no task with id : "+id);
+            throw new TaskNotFoundException("Task not found with ID: "+id );
         }
         Task newTask = new Task(id, requestDTO.title(), requestDTO.description(),existingTask.getStatus());
         taskRepository.updateTask(id, newTask);
@@ -73,7 +74,7 @@ public class TaskService {
         Task newTask = taskRepository.findTaskById(id);
 
         if(newTask == null){
-            throw new IllegalArgumentException("There is no task with id : "+id);
+            throw new TaskNotFoundException("Task not found with ID: "+id );
         }
 
         newTask.setStatus(status);
