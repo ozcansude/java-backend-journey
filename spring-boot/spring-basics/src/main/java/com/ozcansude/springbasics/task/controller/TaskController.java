@@ -5,6 +5,7 @@ import com.ozcansude.springbasics.task.dto.TaskRequestDTO;
 import com.ozcansude.springbasics.task.dto.TaskResponseDTO;
 import com.ozcansude.springbasics.task.model.TaskStatus;
 import com.ozcansude.springbasics.task.service.TaskService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,14 +33,14 @@ public class TaskController {
     }
 
     @PostMapping()
-    public ResponseEntity<TaskResponseDTO> addTask(@RequestBody TaskRequestDTO requestDTO){
+    public ResponseEntity<TaskResponseDTO> addTask(@Valid @RequestBody TaskRequestDTO requestDTO){
 
         return ResponseEntity.status(201)
                 .body(taskService.addTask(requestDTO));
     }
     @PutMapping("/{id}")
     public ResponseEntity<TaskResponseDTO> updateTask(@PathVariable("id") Long id,
-                                                      @RequestBody TaskRequestDTO requestDTO){
+                                                      @Valid @RequestBody TaskRequestDTO requestDTO){
         return ResponseEntity.ok(taskService.updateTask(id, requestDTO));
     }
 
