@@ -8,7 +8,6 @@ import com.ozcansude.springbasics.task.model.TaskStatus;
 import com.ozcansude.springbasics.task.repository.TaskRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -30,14 +29,22 @@ public class TaskService {
     }
 
     public TaskResponseDTO addTask(TaskRequestDTO requestDTO){
+
+        if(requestDTO.title() == null || requestDTO.title().isBlank()){
+            throw new IllegalArgumentException("Title cannot be blank");
+        }
+
         Long id = idGenerator.incrementAndGet();
+
         Task task = new Task(
                 id,
                 requestDTO.title(),
                 requestDTO.description(),
                 TaskStatus.TODO
         );
+
         Task savedTask = taskRepository.addTask(task);
+
         return toResponseDTO(savedTask);
     }
     public TaskResponseDTO findById(Long id){
