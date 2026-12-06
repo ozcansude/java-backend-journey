@@ -8,6 +8,7 @@ import com.ozcansude.springbasics.task.model.TaskStatus;
 import com.ozcansude.springbasics.task.repository.TaskRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -82,5 +83,13 @@ public class TaskService {
         taskRepository.updateTask(id, newTask);
         return toResponseDTO(newTask);
     }
-
+    public List<TaskResponseDTO> getTasksByStatus(TaskStatus status){
+        if (status == null) {
+            return findAll();
+        }
+        return taskRepository.findTasksByStatus(status)
+                .stream()
+                .map(this::toResponseDTO)
+                .toList();
+    }
 }

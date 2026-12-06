@@ -58,5 +58,9 @@ public class TaskController {
 
         return ResponseEntity.ok(taskService.updateStatus(id, status));
     }
+    @GetMapping("/filter/status")
+    public ResponseEntity<List<TaskResponseDTO>> getTaskByStatus(@RequestParam(value = "status", required = false) TaskStatus status){
+        return ResponseEntity.ok(taskService.getTasksByStatus(status));
+    }
 
 }

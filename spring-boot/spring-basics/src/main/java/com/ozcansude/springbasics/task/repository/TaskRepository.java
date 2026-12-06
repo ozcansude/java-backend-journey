@@ -2,6 +2,7 @@ package com.ozcansude.springbasics.task.repository;
 
 import com.ozcansude.springbasics.task.exception.TaskNotFoundException;
 import com.ozcansude.springbasics.task.model.Task;
+import com.ozcansude.springbasics.task.model.TaskStatus;
 import org.springframework.stereotype.Repository;
 
 
@@ -39,5 +40,13 @@ public class TaskRepository {
 
     public  List<Task> findAll(){
         return new ArrayList<>(taskHashMap.values());
+    }
+    public List<Task> findTasksByStatus(TaskStatus status){
+
+        return taskHashMap
+                .values()
+                .stream()
+                .filter(task -> task.getStatus() == status)
+                .toList();
     }
 }
