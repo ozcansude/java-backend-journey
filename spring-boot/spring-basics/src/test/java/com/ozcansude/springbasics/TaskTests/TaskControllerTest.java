@@ -55,7 +55,7 @@ public class TaskControllerTest {
     }
     @Test
     void shouldCreateTask() throws Exception {
-        TaskResponseDTO response = new TaskResponseDTO(1L,"Leetcode","Algoritma çalış",TaskStatus.IN_PROGRESS);
+        TaskResponseDTO response = new TaskResponseDTO(1L,"Leetcode","Algoritma çalış",TaskStatus.TODO);
 
         when(taskService.addTask(any(TaskRequestDTO.class))).thenReturn(response);
 
@@ -71,7 +71,7 @@ public class TaskControllerTest {
                 .andExpect(jsonPath("$.id").value(1L))
                 .andExpect(jsonPath("$.title").value("Leetcode"))
                 .andExpect(jsonPath("$.description").value("Algoritma çalış"))
-                .andExpect(jsonPath("$.status").value("IN_PROGRESS"));
+                .andExpect(jsonPath("$.status").value("TODO"));
 
     }
     @Test
