@@ -74,6 +74,9 @@ public class TaskService {
         if(existingTask == null){
             throw new TaskNotFoundException("Task not found with ID: "+id );
         }
+        if (requestDTO.title() == null || requestDTO.title().isBlank()) {
+            throw new IllegalArgumentException("Title cannot be blank");
+        }
         Task newTask = new Task(id, requestDTO.title(), requestDTO.description(),existingTask.getStatus());
         taskRepository.updateTask(id, newTask);
         return toResponseDTO(newTask);
