@@ -27,14 +27,18 @@ public class Product {
             nullable = false
     )
     private int stock;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
 
     public Product(){
 
     }
-    public Product(String name, BigDecimal price, int stock){
+    public Product(String name, BigDecimal price, int stock, Category category){
         this.name = name;
         this.price = price;
         this.stock = stock;
+        this.setCategory(category);
     }
 
     public Long getId() {
@@ -71,5 +75,13 @@ public class Product {
     @Override
     public String toString(){
         return this.getId()+"\n"+this.getName()+"\n"+this.getPrice()+"\n"+this.getStock();
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
     }
 }
